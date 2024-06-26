@@ -4,6 +4,7 @@ import PIL.Image as PImage
 from PIL import ImageFont, ImageDraw
 import cv2
 import numpy as np
+import sys
 try:
     from Tkinter import *
     from ttk import *
