@@ -18,7 +18,7 @@ def get_data():
     pool = Dbpool(db_config)
     conn = pool.conn
     cursor = conn.cursor()
-    cursor.execute("select a0101,gender,nation,a0107,address,a0184,org,life from a01u limit 50100")
+    cursor.execute("select a0101,gender,nation,a0107,address,a0184,org,life from a01u limit 5")
     result = cursor.fetchall()
     cursor.close()
     conn.close()
