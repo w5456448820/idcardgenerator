@@ -25,7 +25,7 @@ def create_card_multithread(data):
         print(result)
 
 def create_card(data):
-    for c in card_data(data):
+    for c in data:
         generator(c)
 
 """
