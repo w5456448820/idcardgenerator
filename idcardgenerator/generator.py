@@ -21,7 +21,7 @@ def create_card_multithread(data):
     if not data:
         data = get_data()
     cards = card_data(data)
-    for result in run_with_thread_pool(generator, cards):
+    for result in run_with_thread_pool(create_card, cards):
         print(result)
 
 def create_card(data):
