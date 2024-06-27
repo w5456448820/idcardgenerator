@@ -1,4 +1,5 @@
 class Card:
+    id: str = ''  # 主键
     name: str = ''  # 姓名
     sex: str = ''  # 性别
     nation: str = ''  # 民族

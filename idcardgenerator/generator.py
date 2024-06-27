@@ -8,7 +8,7 @@ import uuid
 from utils.common_util import create_dir,now_date
 from utils.annotate_util import measure_time
 from utils.thread_util import run_with_thread_pool
-from database import get_data
+from database import get_data_from_db
 
 base_dir = os.path.join(os.path.dirname(__file__), 'usedres')
 output_path = os.path.join(os.path.dirname('__file__'), 'output')
@@ -19,9 +19,11 @@ create_dir(output_path)
 def create_card_multithread(data):
     # 分批读取数据
     if not data:
-        data = get_data()
+        data = get_data_from_db()
+
+    print(f'数据准备完成，数据量:{len(data)}')
     cards = card_data(data)
-    for result in run_with_thread_pool(create_card, cards):
+    for result in run_with_thread_pool(create_card, cards, 100):
         print(result)
 
 def create_card(data):
@@ -34,22 +36,26 @@ def create_card(data):
 def card_data(ic_data):
     cards = []
     for d in ic_data:
-        card = Card()
-        card.name = d[0].replace("\u3000",' ') if "\u3000" in d[0] else d[0]
-        card.sex = d[1]
-        card.nation = d[2]
-        birth = [] if d[3] is None else d[3].split('-')
-        card.year = birth[0]
-        card.mon = birth[1]
-        if birth[2] is not None and '00:00:00' in birth[2]:
-            card.day = birth[2].replace('00:00:00', '').strip()
-        else:
-            card.day = birth[2].strip()
-        card.addr = d[4]
-        card.idn = d[5]
-        card.org = d[6]
-        card.life = d[7]
-        cards.append(card)
+        try:
+            card = Card()
+            card.name = d[0].replace("\u3000",' ') if "\u3000" in d[0] else d[0]
+            card.sex = d[1]
+            card.nation = d[2]
+            birth = [] if d[3] is None else d[3].split('-')
+            card.year = birth[0]
+            card.mon = birth[1]
+            if birth[2] is not None and '00:00:00' in birth[2]:
+                card.day = birth[2].replace('00:00:00', '').strip()
+            else:
+                card.day = birth[2].strip()
+            card.addr = d[4]
+            card.idn = d[5]
+            card.org = d[6]
+            card.life = d[7]
+            card.id = d[8]
+            cards.append(card)
+        except Exception as e:
+            print(f'从原始数据构造身份证出错了，原因可能是：{e}')
     return cards
 
 @measure_time
@@ -90,7 +96,7 @@ def generator(c: Card):
     im = changeBackground(avatar, im, (500, 670), (690, 1500))
     im = PImage.fromarray(cv2.cvtColor(im, cv2.COLOR_BGRA2RGBA))
 
-    img_name = str(now_date()) + '_' + str(uuid.uuid4()) + '_' + 'color.png'
+    img_name = str(now_date()) + '_' + c.id + '_' + 'color.png'
     save_path = os.path.join(output_path, img_name)
     im.save(save_path)
     print('图片已生成: ', img_name)
