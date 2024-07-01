@@ -28,8 +28,10 @@ def create_card_multithread(data):
 
 def create_card(data):
     for c in data:
-        generator(c)
-
+        try:
+            generator(c)
+        except Exception as e:
+            print(f'生成身份证卡片出错了，原因可能是：{e}')
 """
  构造身份证卡片
 """
