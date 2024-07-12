@@ -1,5 +1,5 @@
 from generator import create_card_multithread
-from utils.annotate_util import measure_time
+from ..utils.annotate_util import measure_time
 
 data = [['孙悟空','男','汉','1990-3-24','花果山水帘洞','130234199503031234','山西省大同市公安局','2010.02.03-2025.04.30']
     ,['张无忌','男','汉','1990-3-24','花果山水帘洞','130234199503031234','大同市公安局','2010.02.03-2025.04.30']

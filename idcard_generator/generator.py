@@ -4,8 +4,7 @@ import PIL.Image as PImage
 from PIL import ImageFont, ImageDraw
 import cv2
 import numpy as np
-import uuid
-from utils.common_util import create_dir,now_date
+from ..utils.common_util import create_dir,now_date
 from utils.annotate_util import measure_time
 from utils.thread_util import run_with_thread_pool
 from database import get_data_from_db

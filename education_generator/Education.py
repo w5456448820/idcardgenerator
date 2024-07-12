@@ -1,0 +1,19 @@
+class Education:
+    id: str = ''  # 主键
+    name: str = ''  # 姓名
+    sex: str = ''  # 性别
+    birth_year: str = ''  # YY年
+    birth_mon: str = ''  # M月
+    birth_day: str = ''  # DD日
+    study_start_year: str = ''  # YY年
+    study_start_mon: str = ''  # M月
+    study_end_year: str = ''  # YY年
+    study_end_mon: str = ''  # M月
+    major: str = ''  # 专业
+    degree: str = '本科'  # 学制学位
+    college_name = ''  # 学校名称
+    principal = ''  # 校长
+    number: str = ''  # 编号
+    year: str = ''  # YY年
+    mon: str = ''  # M月
+    day: str = ''  # DD日

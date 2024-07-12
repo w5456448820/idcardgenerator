@@ -1,7 +1,7 @@
 from dbutils.pooled_db import PooledDB
 import pymysql
 from data_process import pre_process
-from utils.annotate_util import measure_time
+from utils import measure_time
 
 # 创建数据库连接池
 db_config = {
