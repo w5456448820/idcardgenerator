@@ -17,3 +17,4 @@ class Education:
     year: str = ''  # YY年
     mon: str = ''  # M月
     day: str = ''  # DD日
+    yinz: str = ''  # 印章

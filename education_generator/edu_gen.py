@@ -12,21 +12,23 @@ from utils.thread_util import run_with_thread_pool
 
 base_dir = os.path.join(os.path.dirname(__file__), 'template')
 output_path = os.path.join(os.path.dirname('__file__'), 'output')
-yinz_dir = r'D:\项目\JK人才\数据\学历学位证\学位印章\00d4a7b0-6243-4643-b379-d70e0b9a26b2.png'
+yinz_dir = r'D:\项目\JK人才\数据\学历学位证\学位印章'
 
 create_dir(output_path)
 
-def create_card(data):
-    for c in data:
-        generator(c)
+def create_card(source):
+    cards = to_card_data(source)
+    for c in cards:
         try:
-            pass
+            generator(c)
         except Exception as e:
             print(f'生成卡片出错了，原因可能是：{e}')
 
 def to_card_data(data):
     cards = []
-    for d in data:
+    for s in data:
+        d = s.replace("\"",'').split(",")
+        print(d)
         try:
             card = Education()
             card.name = d[0].replace("\u3000",' ') if "\u3000" in d[0] else d[0]
@@ -50,8 +52,8 @@ def to_card_data(data):
             card.year = card_date[0]
             card.mon = card_date[1]
             card.day = card_date[2]
-            card.id = d[-1]
-
+            card.id = d[11]
+            card.yinz = d[12]
             cards.append(card)
         except Exception as e:
             print(f'从原始数据构造证件出错了，原因可能是：{e}')
@@ -67,7 +69,8 @@ def generator(e: Education):
     im = PImage.open(os.path.join(base_dir, 'byz.png'))
 
     # 印章
-    avatar = PImage.open(yinz_dir)  # 500x670
+    yinz = os.path.join(yinz_dir, e.yinz)
+    avatar = PImage.open(yinz)  # 500x670
 
     name_font = ImageFont.truetype(os.path.join(base_dir, 'STKAITI.tff'), 28)
     other_font = ImageFont.truetype(os.path.join(base_dir, 'STKAITI.tff'), 28)
@@ -107,7 +110,7 @@ def generator(e: Education):
     im = change_background(avatar, im, (200, 200), (440, 300))
     im = PImage.fromarray(cv2.cvtColor(im, cv2.COLOR_BGRA2RGBA))
 
-    img_name = str(now_date()) + '_' + e.id + '_' + 'color.png'
+    img_name = str(now_date()) + '_' + e.id + '_' + 'color_byz.png'
     save_path = os.path.join(output_path, img_name)
     im.save(save_path)
     print('图片已生成: ', img_name)
