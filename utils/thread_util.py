@@ -12,12 +12,18 @@ def run_with_thread_pool(
     with ThreadPoolExecutor() as pool:
         # 数据切片大小
         n = int(math.ceil(len(params) / batch))
-        print(f'data batch size: {batch}, data split size: {n}')
+        print(f'Data batches: {batch}, Data batch size: {n}')
 
         for i in range(0, batch):
-            spl = params[i*n:(i+1)*n]
+            start = i * n
+            end = min((i + 1) * n, len(params))  # 防止索引越界
+            spl = params[start:end]
             thread = pool.submit(func, spl)
             tasks.append(thread)
 
+        # 等待所有任务完成并获取结果
         for task in as_completed(tasks):
-            yield task.result()
+            try:
+                yield task.result()
+            except Exception as e:
+                print(f"An error occurred: {e}")

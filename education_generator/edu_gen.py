@@ -1,20 +1,13 @@
-from typing import List
-
 from Education import Education
 import os
 import PIL.Image as PImage
 from PIL import ImageFont, ImageDraw
 import cv2
 import numpy as np
-from utils.common_util import create_dir,now_date
-from utils.annotate_util import measure_time
-from utils.thread_util import run_with_thread_pool
-
+from utils.common_util import now_date
+from config import yinz_dir, output_path
 base_dir = os.path.join(os.path.dirname(__file__), 'template')
-output_path = os.path.join(os.path.dirname('__file__'), 'output')
-yinz_dir = r'D:\项目\JK人才\数据\学历学位证\学位印章'
 
-create_dir(output_path)
 
 def create_card(source):
     cards = to_card_data(source)
@@ -28,7 +21,7 @@ def to_card_data(data):
     cards = []
     for s in data:
         d = s.replace("\"",'').split(",")
-        print(d)
+        # print(d)
         try:
             card = Education()
             card.name = d[0].replace("\u3000",' ') if "\u3000" in d[0] else d[0]
@@ -53,7 +46,7 @@ def to_card_data(data):
             card.mon = card_date[1]
             card.day = card_date[2]
             card.id = d[11]
-            card.yinz = d[12]
+            card.yinz = d[12].replace('\n','')
             cards.append(card)
         except Exception as e:
             print(f'从原始数据构造证件出错了，原因可能是：{e}')
@@ -63,7 +56,6 @@ def to_card_data(data):
 """
 毕业证生成
 """
-@measure_time
 def generator(e: Education):
     # 模板
     im = PImage.open(os.path.join(base_dir, 'byz.png'))
